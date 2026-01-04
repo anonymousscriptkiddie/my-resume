@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Precious Prado | Waiter Applicant</title>
+  <style>
+    :root {
+      --bg1: #0f172a;
+      --bg2: #020617;
+      --glass: rgba(255, 255, 255, 0.14);
+      --border: rgba(255, 255, 255, 0.25);
+      --primary: #f8fafc;
+      --muted: #cbd5f5;
+      --accent1: #c49b63; /* gold */
+      --accent2: #7dd3fc; /* neon blue */
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1e293b, var(--bg2));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      color: var(--primary);
+      overflow-x: hidden;
+    }
+
+    .resume {
+      max-width: 940px;
+      width: 100%;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.05));
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.55);
+      overflow: hidden;
+      animation: floatIn 1.2s ease forwards;
+      position: relative;
+    }
+
+    .resume::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(125,211,252,0.15), transparent);
+      animation: shine 6s infinite linear;
+      pointer-events: none;
+    }
+
+    header {
+      padding: 42px;
+      position: relative;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 38px;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .accent-line {
+      height: 4px;
+      width: 120px;
+      margin-top: 14px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      border-radius: 999px;
+      animation: pulse 2.5s infinite ease-in-out;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 32px;
+      padding: 40px;
+    }
+
+    .left {
+      border-right: 1px solid var(--border);
+      padding-right: 28px;
+    }
+
+    .section {
+      margin-bottom: 28px;
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+
+    .section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 25px 40px rgba(0,0,0,0.4);
+    }
+
+    .section h2 {
+      font-size: 14px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      color: var(--accent2);
+    }
+
+    .section p,
+    .section li {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--primary);
+    }
+
+    ul { margin: 0; padding-left: 18px; }
+    li { margin-bottom: 8px; }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(125,211,252,0.25), rgba(196,155,99,0.25));
+      border: 1px solid var(--border);
+      font-size: 13px;
+      backdrop-filter: blur(8px);
+    }
+
+    footer {
+      padding: 18px 40px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: rgba(0,0,0,0.25);
+      backdrop-filter: blur(10px);
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(40px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .content { grid-template-columns: 1fr; }
+      .left { border-right: none; padding-right: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume" id="resume">
+    <header>
+      <h1>Precious Prado</h1>
+      <p>Waiter Applicant · Bistro 360</p>
+      <div class="accent-line"></div>
+    </header>
+
+    <div class="content">
+      <div class="left">
+        <div class="section">
+          <h2>Contact</h2>
+          <p><strong>Email:</strong><br>christyprado1345@gmail.com</p>
+          <p><strong>Address:</strong><br>Cabanatuan City, Nueva Ecija</p>
+          <p><strong>Date of Birth:</strong><br>December 13, 2008</p>
+        </div>
+
+        <div class="section">
+          <h2>Personal Info</h2>
+          <p>Nationality: Filipino</p>
+          <p>Civil Status: Single</p>
+          <p>Languages: English, Tagalog</p>
+        </div>
+
+        <div class="section">
+          <h2>Availability</h2>
+          <ul>
+            <li>Flexible hours</li>
+            <li>Weekends & holidays</li>
+            <li>Willing to undergo training</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="section">
+          <h2>Profile</h2>
+          <p>Motivated and hardworking individual seeking a <strong>Waiter</strong> position at <strong>Bistro 360</strong>. Eager to learn, provide excellent customer service, and contribute positively to a fast-paced food service environment.</p>
+        </div>
+
+        <div class="section">
+          <h2>Strengths</h2>
+          <p>Communicates efficiently with respect and kindness. Helpful to others, quick to learn, and always willing to improve.</p>
+        </div>
+
+        <div class="section">
+          <h2>Skills</h2>
+          <div class="skills">
+            <div class="chip">Customer Service</div>
+            <div class="chip">Communication</div>
+            <div class="chip">Fast Learner</div>
+            <div class="chip">Team Player</div>
+            <div class="chip">Time Management</div>
+            <div class="chip">Under Pressure</div>
+            <div class="chip">Food Etiquette</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Interactive glass resume · Modern · Professional · Ready to impress
+    </footer>
+  </div>
+
+  <script>
+    // Scroll reveal
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => e.isIntersecting && e.target.classList.add('show'));
+    }, { threshold: 0.2 });
+    sections.forEach(s => observer.observe(s));
+
+    // Subtle mouse parallax
+    const resume = document.getElementById('resume');
+    document.addEventListener('mousemove', e => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 10;
+      const y = (e.clientY / window.innerHeight - 0.5) * 10;
+      resume.style.transform = `translateY(${Math.sin(Date.now()/800)*2}px) rotateX(${ -y }deg) rotateY(${ x }deg)`;
+    });
+  </script>
+</body>
+</html>
